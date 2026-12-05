@@ -264,6 +264,20 @@
   .raildbg[hidden]{display:none}
   .raildbg i{font-style:normal;font-family:"Jua";color:#8a4b62}
   .raildbg small{flex-basis:100%;text-align:center;color:var(--soft)}
+  /* 🎮 다른 게임 더 보기 */
+  .more-sub{text-align:center;color:var(--soft);margin:6px 0 14px}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .more-card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:24px;padding:18px 14px 16px;transition:transform .12s, box-shadow .12s, border-color .12s}
+  a.more-card:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(190,110,140,.2);border-color:var(--rose)}
+  .more-card .mc-pic{position:relative;height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:18px;background:var(--mbg,#fdeef2);overflow:hidden}
+  .more-card .mc-pic img{height:130px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(120,60,90,.25))}
+  .more-card .mc-pic .em{position:absolute;top:8px;left:12px;font-size:38px}
+  .more-card b{font-family:"Gowun Batang","Jua",serif;font-weight:700;font-size:21px;color:#8a4b62;margin-top:12px}
+  .more-card small{font-size:13px;color:var(--soft);line-height:1.5;margin-top:4px;min-height:40px}
+  .more-card .go{margin-top:10px;font-family:"Jua";font-size:16px;background:var(--rose);color:#fff;border-radius:12px;padding:6px 18px}
+  .more-card.soon{opacity:.6;border-style:dashed}
+  .more-card.soon .go{background:#c9b8bf}
+  @media (max-width:720px){ .more-grid{grid-template-columns:1fr} }
   /* 🎧 반주 플레이어 */
   .player{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:14px}
   .pl-now{background:linear-gradient(180deg,#fff7f9,#fbe6ec);border:2px solid var(--line);border-radius:22px;padding:18px;text-align:center}
@@ -390,6 +404,14 @@
   .adm-table input.nm{width:120px}
   .adm-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
   .adm-msg{font-size:13px;color:#1a9e5c}
+  .gi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  .gi{display:flex;align-items:center;gap:8px;background:#fffafb;border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+  .gi .ic{font-size:22px}
+  .gi b{flex:1;font-family:"Jua";font-weight:400;font-size:15px}
+  .gi input{width:64px}
+  .gi-h{margin:12px 0 6px;font-family:"Jua";font-weight:400;font-size:16px;color:#8a4b62}
+  .gi-deco{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .gi-deco label{display:flex;align-items:center;gap:4px;font-size:14px;background:#fffafb;border:2px solid var(--line);border-radius:10px;padding:4px 10px}
   .adm-chk{display:flex;gap:6px;align-items:center}
   #nickScreen .nick-sub{color:var(--soft);margin:4px 0 14px}
   .nick-start{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:360px;margin:0 auto}
@@ -778,6 +800,7 @@
         <button class="btn big ghost" id="mmHow">📖 게임 방법</button>
         <button class="btn big ghost" id="mmAch">🏆 업적 · 트로피장</button>
         <button class="btn big ghost" id="mmMusic">🎧 반주 듣기</button>
+        <button class="btn big ghost" id="mmMore">🎮 다른 게임 더 보기</button>
         <button class="btn big ghost" id="mmSettings">⚙ 설정</button>
         <button class="btn big ghost" id="mmExit">🚪 나가기</button>
         <button class="btn ghost small mm-admin" id="mmAdmin">🔑 관리자 모드</button>
@@ -809,6 +832,17 @@
       <div class="nick-start">
         <div class="row"><button class="btn big" id="nickGo">확인 ▶</button><button class="btn big ghost" data-go="modeSelect">← 뒤로</button></div>
       </div>
+    </div>
+
+    <!-- 🎮 다른 게임 더 보기 -->
+    <div class="overlay menu-screen" id="moreScreen" hidden>
+      <div class="scr-head">
+        <button class="btn ghost small" data-go="mainMenu">← 메인 메뉴</button>
+        <h2>🎮 다른 게임 더 보기</h2>
+        <div class="head-btns"></div>
+      </div>
+      <p class="more-sub">수달 친구들이 나오는 다른 게임이에요. 누르면 새 창으로 열려요.</p>
+      <div class="more-grid" id="moreGrid"></div>
     </div>
 
     <!-- 🎧 반주 듣기 (플레이리스트) -->
@@ -864,7 +898,7 @@
     <!-- 🔑 관리자 로그인 -->
     <div class="overlay menu-screen" id="adminLogin" hidden>
       <h2>🔑 관리자 모드</h2>
-      <p class="nick-sub">암호를 입력하세요 · 힌트: <b id="pwHint"></b></p>
+      <p class="nick-sub">암호를 입력하세요</p>
       <div class="nick-start">
         <input id="adminPw" class="pwmask" type="text" maxlength="30" placeholder="암호 (한글로 입력)" autocomplete="off" autocapitalize="off" spellcheck="false">
         <span class="nickmsg" id="adminPwMsg"></span>
@@ -895,6 +929,7 @@
         <h3>🙋 게스트 관리 <small>지금 게스트 상태: <span id="admGuest"></span></small></h3>
         <div class="adm-row">
           <label>게스트 붕어빵 <input type="number" id="admBread" min="0" max="99999"> 개</label><button class="btn small" id="admBreadSet">설정</button>
+          <button class="btn small ghost" id="admBread10">기본값 10개로</button>
         </div>
         <div class="adm-row">
           <button class="btn ghost" id="admResetGuest">🧹 게스트 진행 상황 초기화</button>
@@ -904,7 +939,21 @@
       </section>
 
       <section class="adm-sec">
-        <h3>🔑 암호 바꾸기 <small>힌트는 암호의 초성으로 자동으로 보여요</small></h3>
+        <h3>🎒 게스트 아이템 관리 <small>게스트가 가진 아이템 개수와 꾸미기를 정해요</small></h3>
+        <div class="gi-grid" id="admItems"></div>
+        <h4 class="gi-h">🎀 꾸미기 (가진 것에 체크)</h4>
+        <div class="gi-deco" id="admDeco"></div>
+        <div class="adm-row">
+          <button class="btn" id="admItemsSave">💾 게스트 아이템 저장</button>
+          <button class="btn ghost small" id="admItems0">모두 0개</button>
+          <button class="btn ghost small" id="admItems5">모두 5개</button>
+          <button class="btn ghost small" id="admDecoNone">꾸미기 모두 빼기</button>
+          <span class="adm-msg" id="admItemsMsg"></span>
+        </div>
+      </section>
+
+      <section class="adm-sec">
+        <h3>🔑 암호 바꾸기</h3>
         <div class="adm-row"><input id="admNewPw" maxlength="30" placeholder="새 암호"><button class="btn small" id="admPwSet">바꾸기</button><span class="adm-msg" id="admPwMsg"></span></div>
       </section>
     </div>
@@ -1176,7 +1225,7 @@ function saveKeys(){ try{ STORE.setItem('udae.keys', JSON.stringify(BIND)); }cat
 rebuildKeys();
 // 문구 속 [[단어]] → 그 단어의 키, {{단어}} → 단어 설명 (키를 바꾸면 자동 반영)
 function fmt(str){
-  return (str || '').replace(/\{\{(.+?)\}\}/g, (_, w) => wordHint(w)).replace(/\[\[(.+?)\]\]/g, (_, w) => keyFor(w));
+  return (typeof str === 'string' ? str : '').replace(/\{\{(.+?)\}\}/g, (_, w) => wordHint(w)).replace(/\[\[(.+?)\]\]/g, (_, w) => keyFor(w));
 }
 
 
@@ -1379,7 +1428,30 @@ const MAPS = [
 [[11,80],[28,62],[14,38],[32,18],[52,32],[48,62],[67,82],[86,64],[72,40],[88,16]].forEach(([x, y], i) => { MAPS[i].x = x; MAPS[i].y = y; });
 /* 👑 관리자 설정 (이 브라우저에 저장): 지도 이름 · 게스트 잠금 · 난이도 · 암호 */
 const MAP_DEFAULT_NAMES = MAPS.map(m => m.name);
-const ADMIN_DEFAULT = () => ({ pw:'우특대 바보', allOpen:false, endlessSpeed:100,
+/* 🔒 암호는 글자 그대로 저장하지 않고 '지문(SHA-256 해시)'만 저장해요 → 파일을 열어 봐도 암호를 알 수 없어요 */
+function sha256(str){
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = Array.from(new TextEncoder().encode(str)), l = bytes.length * 8;
+  bytes.push(0x80); while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < bytes.length; o += 64){
+    const w = [];
+    for (let i = 0; i < 16; i++) w[i] = (bytes[o + i*4] << 24) | (bytes[o + i*4 + 1] << 16) | (bytes[o + i*4 + 2] << 8) | bytes[o + i*4 + 3];
+    for (let i = 16; i < 64; i++){ const s0 = rr(w[i-15],7) ^ rr(w[i-15],18) ^ (w[i-15] >>> 3), s1 = rr(w[i-2],17) ^ rr(w[i-2],19) ^ (w[i-2] >>> 10); w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0; }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let i = 0; i < 64; i++){
+      const t1 = (h + (rr(e,6) ^ rr(e,11) ^ rr(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rr(a,2) ^ rr(a,13) ^ rr(a,22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H = H.map((v, i) => (v + [a,b,c,d,e,f,g,h][i]) | 0);
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const pwHash = pw => sha256('udae-otter|' + pwKeys(pw));
+const ADMIN_DEFAULT = () => ({ pwHash:'ce49eb01b74bab3a64c1959cba0d59c08adbfd143d8f469948ecfaddf93379b5', allOpen:false, endlessSpeed:100,
   maps: MAPS.map(m => ({ name:m.name, lock:'auto', speed:100, sudden:100, trap:100, pass:'' })) });
 let ADMIN_CFG = ADMIN_DEFAULT();
 try{
@@ -2410,7 +2482,7 @@ function loop(){
   const bar = Math.floor((t - G.start) / (4 * BEAT) + 0.5) - INTRO_BARS; // 반 마디 일찍
   if (bar !== G.hintBar && bar >= 0 && bar < CHART.length){
     G.hintBar = bar;
-    if (CHART[bar][2] && LV === 'tutorial') $('hint').innerHTML = fmt(CHART[bar][2]);   // 안내 문구는 튜토리얼에서만
+    if (!isFour() && typeof CHART[bar][2] === 'string' && LV === 'tutorial') $('hint').innerHTML = fmt(CHART[bar][2]);   // 안내 문구는 튜토리얼에서만
   }
   if (bar < 0) $('hint').innerHTML = G.vocalWarn ? `⚠️ 목소리 ${G.vocalWarn}개를 불러오지 못했어요` : '&nbsp;';
 
@@ -3000,7 +3072,7 @@ $('nick').addEventListener('input', () => { $('nick').classList.remove('need'); 
 
 /* ---------- 진행 상황 & 레벨 선택 ---------- */
 // 🧪 테스트용: true면 모든 레벨·모드가 정확도 기준 없이 열려요. 테스트가 끝나면 false로 바꾸세요.
-const TEST_UNLOCK_ALL = true;
+const TEST_UNLOCK_ALL = false;
 
 // 진행 기록: 4키 모드와 12키 모드를 따로 저장 { classic:{clear:{}, stars:{}}, four:{...} }
 const SAVE = { classic:{ clear:{}, stars:{}, grade:{}, earned:{}, modeClear:{} }, four:{ clear:{}, stars:{}, grade:{}, earned:{}, modeClear:{} } };
@@ -3380,6 +3452,9 @@ try{   // 이미 초기화된 게스트(붕어빵 10개 미만, 기록 없음)�
     STORE.setItem('udae.start10', '1');
   }
 }catch(e){}
+try{   // 🙋 게스트 붕어빵을 기본 10개로 한 번 맞춰요 (요청: 11/29)
+  if (STORE.getItem('udae.bread10b') !== '1'){ INV.bread = GUEST_START_BREAD; saveInv(); STORE.setItem('udae.bread10b', '1'); }
+}catch(e){}
 try{   // 🙋 게스트 아이템은 0개에서 시작 (한 번 비워요)
   if (STORE.getItem('udae.items0') !== '1'){
     INV.items = {}; saveInv(); STORE.setItem('udae.items0', '1');
@@ -3457,7 +3532,7 @@ function renderItemUse(){
 }
 
 /* ---------- 화면 이동 ---------- */
-const MENU_SCREENS = ['mainMenu','musicScreen','modeSelect','nickScreen','achScreen','adminLogin','adminScreen','modeMenu','worldScreen','mapScreen','shopScreen','byeScreen','keyScreen','howScreen'];
+const MENU_SCREENS = ['mainMenu','moreScreen','musicScreen','modeSelect','nickScreen','achScreen','adminLogin','adminScreen','modeMenu','worldScreen','mapScreen','shopScreen','byeScreen','keyScreen','howScreen'];
 let CUR_SCREEN = 'mainMenu', CUR_MAP = 0, SHOP_RETURN = 'worldScreen', SET_RETURN = 'mainMenu';
 function show(id){
   document.querySelectorAll('.screens > .overlay').forEach(o => o.hidden = o.id !== id);
@@ -3757,6 +3832,21 @@ $('plNext').addEventListener('click', () => plStart(PL.order[(PL.order.indexOf(P
 $('plPrev').addEventListener('click', () => plStart(PL.order[(PL.order.indexOf(PL.idx) - 1 + PL.order.length) % PL.order.length]));
 $('plShuffle').addEventListener('change', () => { plShuffleOrder(); renderPlaylist(); });
 $('plVol').addEventListener('input', () => { if (PL.gain) PL.gain.gain.value = (+$('plVol').value) / 100; });
+/* ================= 🎮 다른 게임 더 보기 (3칸) ================= */
+const MORE_GAMES = [
+  { title:'우특대 레이싱', icon:'🏎️', otter:'우특대', bg:'linear-gradient(180deg,#dff1ff,#fde9ef)', desc:'수달 친구들이 카트를 타고 달리는 레이싱 게임', url:'https://claude.ai/artifact/BETjyU5QSVizmjUcWyAcCU' },
+  { title:'우특대 타워',   icon:'🗼', otter:'우특대', bg:'linear-gradient(180deg,#efe6ff,#fde9ef)', desc:'우특대가 발판을 밟고 높이높이 올라가는 점프 타워', url:'https://claude.ai/artifact/VbLkqPxoVi4kjZMmLRnvCj' },
+  { title:'다음 게임',     icon:'🎁', otter:null,     bg:'#f6eef1', desc:'새 수달 게임이 곧 나와요!', url:null },
+];
+function renderMoreGames(){
+  $('moreGrid').innerHTML = MORE_GAMES.map(g => {
+    const pic = `<div class="mc-pic" style="--mbg:${g.bg}"><span class="em">${g.icon}</span>${g.otter ? `<img src="${IMAGES[g.otter].front}" alt="">` : '<span style="font-size:64px;align-self:center">❔</span>'}</div>`;
+    return g.url
+      ? `<a class="more-card" href="${g.url}" target="_blank" rel="noopener">${pic}<b>${g.title}</b><small>${g.desc}</small><span class="go">▶ 하러 가기</span></a>`
+      : `<div class="more-card soon">${pic}<b>${g.title}</b><small>${g.desc}</small><span class="go">준비 중</span></div>`;
+  }).join('');
+}
+$('mmMore').addEventListener('click', () => { renderMoreGames(); show('moreScreen'); });
 let MUSIC_RETURN = 'mainMenu';
 $('mmMusic').addEventListener('click', () => { MUSIC_RETURN = 'mainMenu'; plOtters(); renderPlaylist(); show('musicScreen'); });
 $('musicBack').addEventListener('click', () => show(MUSIC_RETURN));
@@ -3935,10 +4025,18 @@ function writeGuest(){
     STORE.setItem('udae.modes', JSON.stringify(GUEST.modes));
   }catch(e){}
 }
+function renderGuestItems(){
+  const it = GUEST.inv.items || {}, own = GUEST.inv.owned || {};
+  $('admItems').innerHTML = SHOP_USE.map(x => `<label class="gi"><span class="ic">${x.icon}</span><b>${x.name}</b><input type="number" min="0" max="999" data-id="${x.id}" value="${it[x.id] || 0}"> 개</label>`).join('');
+  $('admDeco').innerHTML = SHOP_DECO.map(x => `<label><input type="checkbox" data-id="${x.id}" ${own[x.id] ? 'checked' : ''}> ${x.icon} ${x.name}</label>`).join('');
+}
 function guestSummary(){
   const g = GUEST, clears = Object.keys(g.save.classic.clear || {}).length;
   $('admGuest').textContent = `붕어빵 ${g.inv.bread || 0}개 · 깬 레벨 ${clears}개`;
   $('admBread').value = g.inv.bread || 0;
+  const n = Object.values(g.inv.items || {}).reduce((a, b) => a + (b || 0), 0);
+  $('admGuest').textContent += ` · 아이템 ${n}개`;
+  renderGuestItems();
 }
 const LOCK_OPT = [['auto','자동 (앞 지도 다 깨면)'],['open','항상 열림'],['lock','잠금']];
 function openAdminPanel(){
@@ -3975,11 +4073,27 @@ $('admSave').addEventListener('click', () => {
   openAdminPanel(); $('admMsg').textContent = '✅ 저장했어요. 게스트에게도 바로 적용돼요.';
 });
 $('admDefault').addEventListener('click', () => {
-  const pw = ADMIN_CFG.pw; ADMIN_CFG = ADMIN_DEFAULT(); ADMIN_CFG.pw = pw;
+  const ph = ADMIN_CFG.pwHash; ADMIN_CFG = ADMIN_DEFAULT(); ADMIN_CFG.pwHash = ph;
   ADMIN_CFG.maps.forEach((c, i) => c.name = MAP_DEFAULT_NAMES[i]);
   saveAdminCfg(); applyAdminCfg(); selectLevel(LV);
   openAdminPanel(); $('admMsg').textContent = '↺ 지도와 난이도를 기본값으로 되돌렸어요.';
 });
+$('admBread10').addEventListener('click', () => {
+  GUEST.inv.bread = GUEST_START_BREAD; writeGuest(); guestSummary();
+  $('admGuestMsg').textContent = `✅ 게스트 붕어빵을 기본값 ${GUEST_START_BREAD}개로 바꿨어요.`;
+});
+$('admItemsSave').addEventListener('click', () => {
+  const items = {}, owned = {};
+  $('admItems').querySelectorAll('input').forEach(i => { const v = clampN(i.value, 0, 999, 0); if (v) items[i.dataset.id] = v; });
+  $('admDeco').querySelectorAll('input').forEach(i => { if (i.checked) owned[i.dataset.id] = true; });
+  GUEST.inv.items = items; GUEST.inv.owned = owned;
+  ['hat','theme','fx'].forEach(k => { if (GUEST.inv[k] && !owned[GUEST.inv[k]]) GUEST.inv[k] = null; });   // 뺀 꾸미기는 벗겨요
+  writeGuest(); guestSummary();
+  $('admItemsMsg').textContent = '✅ 게스트 아이템을 저장했어요.';
+});
+$('admItems0').addEventListener('click', () => { $('admItems').querySelectorAll('input').forEach(i => i.value = 0); $('admItemsMsg').textContent = '저장을 눌러야 적용돼요'; });
+$('admItems5').addEventListener('click', () => { $('admItems').querySelectorAll('input').forEach(i => i.value = 5); $('admItemsMsg').textContent = '저장을 눌러야 적용돼요'; });
+$('admDecoNone').addEventListener('click', () => { $('admDeco').querySelectorAll('input').forEach(i => i.checked = false); $('admItemsMsg').textContent = '저장을 눌러야 적용돼요'; });
 $('admBreadSet').addEventListener('click', () => {
   GUEST.inv.bread = clampN($('admBread').value, 0, 99999, 0); writeGuest(); guestSummary();
   $('admGuestMsg').textContent = `✅ 게스트 붕어빵을 ${GUEST.inv.bread}개로 바꿨어요.`;
@@ -3999,17 +4113,17 @@ $('admResetBoard').addEventListener('click', () => {
 $('admPwSet').addEventListener('click', () => {
   const v = $('admNewPw').value.trim();
   if (normPw(v).length < 2){ $('admPwMsg').style.color = '#ff2d55'; $('admPwMsg').textContent = '두 글자 이상 입력하세요'; return; }
-  ADMIN_CFG.pw = v; saveAdminCfg(); $('admNewPw').value = '';
-  $('admPwMsg').style.color = ''; $('admPwMsg').textContent = `✅ 암호를 바꿨어요 · 새 힌트: ${chosung(v)}`;
+  ADMIN_CFG.pwHash = pwHash(v); delete ADMIN_CFG.pw; saveAdminCfg(); $('admNewPw').value = '';
+  $('admPwMsg').style.color = ''; $('admPwMsg').textContent = '✅ 암호를 바꿨어요';
 });
 $('mmAdmin').addEventListener('click', () => {
   if (ADMIN){ openAdminPanel(); return; }
-  $('pwHint').textContent = chosung(ADMIN_CFG.pw);
   $('adminPw').value = ''; $('adminPwMsg').textContent = '';
   show('adminLogin'); setTimeout(() => $('adminPw').focus(), 50);
 });
 function tryAdmin(){
-  if (pwKeys($('adminPw').value) === pwKeys(ADMIN_CFG.pw)){ enterAdmin(); return; }
+  if (ADMIN_CFG.pw){ ADMIN_CFG.pwHash = pwHash(ADMIN_CFG.pw); delete ADMIN_CFG.pw; saveAdminCfg(); }   // 예전에 글자로 저장된 암호는 지문으로 바꿔요
+  if (pwHash($('adminPw').value) === ADMIN_CFG.pwHash){ enterAdmin(); return; }
   $('adminPw').classList.remove('need'); void $('adminPw').offsetWidth; $('adminPw').classList.add('need');
   $('adminPwMsg').textContent = '암호가 틀렸어요 🙅'; $('adminPw').select();
 }
